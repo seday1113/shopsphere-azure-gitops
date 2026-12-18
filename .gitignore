@@ -1,0 +1,36 @@
+# Kubernetes credentials
+.kube/
+kubeconfig
+kubeconfig.yaml
+kubeconfig.yml
+*.kubeconfig
+
+# Sensitive files
+secrets.yaml
+secrets.yml
+secret.yaml
+secret.yml
+*-secret.yaml
+*-secret.yml
+*-secrets.yaml
+*-secrets.yml
+.env
+.env.*
+
+# Certificates and private keys
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Editor files
+.vscode/
+.idea/
