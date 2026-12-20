@@ -1,0 +1,16 @@
+apiVersion: v2
+name: shopsphere
+description: ShopSphere microservices GitOps deployment chart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+
+keywords:
+  - microservices
+  - kubernetes
+  - devsecops
+  - gitops
+  - shopsphere
+
+maintainers:
+  - name: ShopSphere DevOps Team

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopsphere-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: shopsphere-config
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+    app.kubernetes.io/part-of: shopsphere
+    app.kubernetes.io/managed-by: {{ .Release.Service | quote }}
+data:
+  {{- range $key, $value := .Values.config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}

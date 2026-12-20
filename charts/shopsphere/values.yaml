@@ -1,0 +1,72 @@
+global:
+  imageRegistry: seday1113
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+
+defaults:
+  replicaCount: 1
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 150m
+      memory: 256Mi
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+
+services: []
+
+workloads:
+  user-service:
+    enabled: true
+    image:
+      repository: shopsphere-user-service
+    containerPort: 8001
+    servicePort: 8001
+
+  product-service:
+    enabled: true
+    image:
+      repository: shopsphere-product-service
+    containerPort: 8002
+    servicePort: 8002
+
+  cart-service:
+    enabled: true
+    image:
+      repository: shopsphere-cart-service
+    containerPort: 8003
+    servicePort: 8003
+
+  order-service:
+    enabled: true
+    image:
+      repository: shopsphere-order-service
+    containerPort: 8004
+    servicePort: 8004
+
+  frontend:
+    enabled: true
+    image:
+      repository: shopsphere-frontend
+    containerPort: 8080
+    servicePort: 8080
+
+config:
+  APP_ENV: dev
+  LOG_LEVEL: INFO
+
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: shopsphere
+
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+  CACHE_TTL_SECONDS: "300"

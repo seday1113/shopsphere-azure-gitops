@@ -1,0 +1,16 @@
+.DS_Store
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.bak
+*.orig
+*.log
+*~
+.env
+.env.*
+*.pem
+*.key

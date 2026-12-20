@@ -1,0 +1,111 @@
+{{- $root := . }}
+{{- $releaseImages := include "shopsphere.releaseImages" $root | fromJson }}
+{{- range $name, $service := .Values.workloads }}
+{{- if $service.enabled }}
+{{- $ctx := dict "root" $root "serviceName" $name }}
+{{- $defaults := $root.Values.defaults }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "shopsphere.labels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ $defaults.replicaCount }}
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 600
+  strategy:
+    {{- toYaml $defaults.strategy | nindent 4 }}
+  selector:
+    matchLabels:
+      {{- include "shopsphere.selectorLabels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      {{- if ne $name "frontend" }}
+      annotations:
+        checksum/config: {{ include (print $root.Template.BasePath "/configmap.yaml") $root | sha256sum | quote }}
+      {{- end }}
+      labels:
+        {{- include "shopsphere.selectorLabels" $ctx | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      {{- with $root.Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          image: {{ index $releaseImages $name | quote }}
+          imagePullPolicy: {{ $root.Values.global.imagePullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ $service.containerPort }}
+              protocol: TCP
+          resources:
+            {{- toYaml $defaults.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          {{- if ne $name "frontend" }}
+          envFrom:
+            - configMapRef:
+                name: shopsphere-config
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-app-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-app-secret
+                  key: DB_PASSWORD
+            {{- if or (eq $name "user-service") (eq $name "cart-service") (eq $name "order-service") }}
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_SECRET_KEY
+            {{- end }}
+            {{- if eq $name "product-service" }}
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: REDIS_PASSWORD
+            {{- end }}
+          {{- end }}
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: {{ if eq $name "frontend" }}/health{{ else }}/ready{{ end }}
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+            successThreshold: 1
+{{- end }}
+{{- end }}

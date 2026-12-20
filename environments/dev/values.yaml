@@ -1,0 +1,21 @@
+defaults:
+  replicaCount: 1
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 150m
+      memory: 256Mi
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+
+config:
+  APP_ENV: dev
+  LOG_LEVEL: INFO
+  CACHE_TTL_SECONDS: "300"
