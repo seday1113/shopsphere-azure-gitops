@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shopsphere-dev
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: shopsphere
+    environment: dev
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/seday1113/shopsphere-azure-gitops.git
+    targetRevision: main
+    path: charts/shopsphere
+
+    helm:
+      releaseName: shopsphere-dev
+      valueFiles:
+        - ../../environments/dev/values.yaml
+        - ../../environments/dev/release-manifest.json
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shopsphere-dev
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+
+    syncOptions:
+      - CreateNamespace=false
+      - PruneLast=true
+
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
