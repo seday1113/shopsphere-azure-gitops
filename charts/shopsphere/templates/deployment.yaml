@@ -30,6 +30,7 @@ spec:
       labels:
         {{- include "shopsphere.selectorLabels" $ctx | nindent 8 }}
     spec:
+      enableServiceLinks: false
       automountServiceAccountToken: false
       terminationGracePeriodSeconds: 30
       securityContext:
