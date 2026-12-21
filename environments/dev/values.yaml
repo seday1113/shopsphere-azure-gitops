@@ -19,3 +19,12 @@ config:
   APP_ENV: dev
   LOG_LEVEL: INFO
   CACHE_TTL_SECONDS: "300"
+
+ingress:
+  enabled: true
+  className: traefik
+  host: dev.edayinternational.com
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: shopsphere-dev-tls

@@ -19,3 +19,12 @@ config:
   APP_ENV: prod
   LOG_LEVEL: INFO
   CACHE_TTL_SECONDS: "300"
+
+ingress:
+  enabled: true
+  className: traefik
+  host: shopsphere.edayinternational.com
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: shopsphere-prod-tls

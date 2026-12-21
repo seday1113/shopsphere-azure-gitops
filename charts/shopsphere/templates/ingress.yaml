@@ -1,0 +1,31 @@
+{{- $ingress := .Values.ingress | default dict }}
+{{- if $ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shopsphere
+  namespace: {{ .Release.Namespace }}
+  {{- with $ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  ingressClassName: {{ $ingress.className | default "traefik" | quote }}
+  {{- if $ingress.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ required "Ingress host is required" $ingress.host | quote }}
+      secretName: {{ required "TLS secret name is required" $ingress.tls.secretName | quote }}
+  {{- end }}
+  rules:
+    - host: {{ required "Ingress host is required" $ingress.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 8080
+{{- end }}
