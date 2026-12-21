@@ -1,0 +1,61 @@
+{
+  "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
+  "created_at": "2026-12-20T19:44:51Z",
+  "project": "ShopSphere",
+  "run_attempt": "1",
+  "run_id": "50671039212",
+  "schema_version": 1,
+  "service_count": 5,
+  "services": [
+    {
+      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
+      "digest": "sha256:1c798a5e4d364c75d8eb4b9062bce57993af31a5bbf96459717142dd40102a52",
+      "image": "seday1113/shopsphere-user-service@sha256:1c798a5e4d364c75d8eb4b9062bce57993af31a5bbf96459717142dd40102a52",
+      "repository": "seday1113/shopsphere-user-service",
+      "run_attempt": "1",
+      "run_id": "50671039212",
+      "service": "user-service",
+      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+    },
+    {
+      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
+      "digest": "sha256:03af071ce9cb77f8e00d30b42a9b49ce5fb2e86f9e60cde689c955ae9a0668e4",
+      "image": "seday1113/shopsphere-product-service@sha256:03af071ce9cb77f8e00d30b42a9b49ce5fb2e86f9e60cde689c955ae9a0668e4",
+      "repository": "seday1113/shopsphere-product-service",
+      "run_attempt": "1",
+      "run_id": "50671039212",
+      "service": "product-service",
+      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+    },
+    {
+      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
+      "digest": "sha256:9e4cb894ac9dd7256a0310a773df2a7e6107251f72cf3c8a38b17902f3d87932",
+      "image": "seday1113/shopsphere-cart-service@sha256:9e4cb894ac9dd7256a0310a773df2a7e6107251f72cf3c8a38b17902f3d87932",
+      "repository": "seday1113/shopsphere-cart-service",
+      "run_attempt": "1",
+      "run_id": "50671039212",
+      "service": "cart-service",
+      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+    },
+    {
+      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
+      "digest": "sha256:0c6c5eb49aa26b0c9b37b1f9084f4ec5a30619e676a3ff93347914fd27f31670",
+      "image": "seday1113/shopsphere-order-service@sha256:0c6c5eb49aa26b0c9b37b1f9084f4ec5a30619e676a3ff93347914fd27f31670",
+      "repository": "seday1113/shopsphere-order-service",
+      "run_attempt": "1",
+      "run_id": "50671039212",
+      "service": "order-service",
+      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+    },
+    {
+      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
+      "digest": "sha256:a3fd61e2c053fd8f58625a687a7d57d708b3532de7f1256461008106b2c32ddd",
+      "image": "seday1113/shopsphere-frontend@sha256:a3fd61e2c053fd8f58625a687a7d57d708b3532de7f1256461008106b2c32ddd",
+      "repository": "seday1113/shopsphere-frontend",
+      "run_attempt": "1",
+      "run_id": "50671039212",
+      "service": "frontend",
+      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+    }
+  ]
+}
