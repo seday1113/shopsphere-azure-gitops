@@ -8,6 +8,10 @@ ingressClass:
 providers:
   kubernetesIngress:
     enabled: true
+    ingressEndpoint:
+      ip: "20.122.116.104"
+    publishedService:
+      enabled: false
   kubernetesCRD:
     enabled: true
 
