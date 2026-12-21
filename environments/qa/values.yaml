@@ -24,7 +24,9 @@ ingress:
   enabled: true
   className: traefik
   host: qa.edayinternational.com
-  annotations: {}
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
   tls:
-    enabled: false
+    enabled: true
     secretName: shopsphere-qa-tls
