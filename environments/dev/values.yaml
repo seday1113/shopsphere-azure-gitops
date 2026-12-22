@@ -31,3 +31,8 @@ ingress:
   tls:
     enabled: true
     secretName: shopsphere-dev-tls
+
+workloads:
+  product-service:
+    autoscaling:
+      enabled: true

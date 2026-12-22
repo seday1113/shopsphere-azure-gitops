@@ -24,6 +24,14 @@ spec:
     server: https://kubernetes.default.svc
     namespace: shopsphere-dev
 
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: product-service
+      namespace: shopsphere-dev
+      jsonPointers:
+        - /spec/replicas
+
   syncPolicy:
     automated:
       prune: true
@@ -33,6 +41,7 @@ spec:
     syncOptions:
       - CreateNamespace=false
       - PruneLast=true
+      - RespectIgnoreDifferences=true
 
     retry:
       limit: 5

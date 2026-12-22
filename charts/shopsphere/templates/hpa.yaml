@@ -1,0 +1,29 @@
+{{- $root := . }}
+{{- range $name, $service := .Values.workloads }}
+{{- $autoscaling := mergeOverwrite (deepCopy $root.Values.defaults.autoscaling) ($service.autoscaling | default dict) }}
+{{- if and $service.enabled $autoscaling.enabled }}
+{{- $ctx := dict "root" $root "serviceName" $name }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "shopsphere.labels" $ctx | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $name }}
+  minReplicas: {{ $autoscaling.minReplicas }}
+  maxReplicas: {{ $autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ $autoscaling.targetCPUUtilizationPercentage }}
+{{- end }}
+{{- end }}
