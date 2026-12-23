@@ -1,61 +1,71 @@
 {
-  "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
-  "created_at": "2026-12-20T19:44:51Z",
+  "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+  "created_at": "2026-12-23T17:43:29Z",
   "project": "ShopSphere",
   "run_attempt": "1",
-  "run_id": "50671039212",
+  "run_id": "51396599495",
   "schema_version": 1,
-  "service_count": 5,
+  "service_count": 6,
   "services": [
     {
-      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
-      "digest": "sha256:1c798a5e4d364c75d8eb4b9062bce57993af31a5bbf96459717142dd40102a52",
-      "image": "seday1113/shopsphere-user-service@sha256:1c798a5e4d364c75d8eb4b9062bce57993af31a5bbf96459717142dd40102a52",
+      "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+      "digest": "sha256:d2454cab1fd9b737706c45908efcc4f806e2f384b923bb144c56045aca306ce0",
+      "image": "seday1113/shopsphere-user-service@sha256:d2454cab1fd9b737706c45908efcc4f806e2f384b923bb144c56045aca306ce0",
       "repository": "seday1113/shopsphere-user-service",
       "run_attempt": "1",
-      "run_id": "50671039212",
+      "run_id": "51396599495",
       "service": "user-service",
-      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+      "tag": "5e58205c56395b1eb97b2599c956ab56db0def2e"
     },
     {
-      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
-      "digest": "sha256:03af071ce9cb77f8e00d30b42a9b49ce5fb2e86f9e60cde689c955ae9a0668e4",
-      "image": "seday1113/shopsphere-product-service@sha256:03af071ce9cb77f8e00d30b42a9b49ce5fb2e86f9e60cde689c955ae9a0668e4",
+      "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+      "digest": "sha256:f3f2c22fa48120e5a47ed1e42b13ad3e2aab47cad004a7e15e330813518932a6",
+      "image": "seday1113/shopsphere-product-service@sha256:f3f2c22fa48120e5a47ed1e42b13ad3e2aab47cad004a7e15e330813518932a6",
       "repository": "seday1113/shopsphere-product-service",
       "run_attempt": "1",
-      "run_id": "50671039212",
+      "run_id": "51396599495",
       "service": "product-service",
-      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+      "tag": "5e58205c56395b1eb97b2599c956ab56db0def2e"
     },
     {
-      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
-      "digest": "sha256:9e4cb894ac9dd7256a0310a773df2a7e6107251f72cf3c8a38b17902f3d87932",
-      "image": "seday1113/shopsphere-cart-service@sha256:9e4cb894ac9dd7256a0310a773df2a7e6107251f72cf3c8a38b17902f3d87932",
+      "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+      "digest": "sha256:73763223770b17a3d70ba2cff6c60606af0741428b6235a477d3b49d0b6ce238",
+      "image": "seday1113/shopsphere-cart-service@sha256:73763223770b17a3d70ba2cff6c60606af0741428b6235a477d3b49d0b6ce238",
       "repository": "seday1113/shopsphere-cart-service",
       "run_attempt": "1",
-      "run_id": "50671039212",
+      "run_id": "51396599495",
       "service": "cart-service",
-      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+      "tag": "5e58205c56395b1eb97b2599c956ab56db0def2e"
     },
     {
-      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
-      "digest": "sha256:0c6c5eb49aa26b0c9b37b1f9084f4ec5a30619e676a3ff93347914fd27f31670",
-      "image": "seday1113/shopsphere-order-service@sha256:0c6c5eb49aa26b0c9b37b1f9084f4ec5a30619e676a3ff93347914fd27f31670",
+      "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+      "digest": "sha256:ac3075283e026f9b744f8959e2b0bfe240990ffe706bc2645850a8d6bce63b9a",
+      "image": "seday1113/shopsphere-order-service@sha256:ac3075283e026f9b744f8959e2b0bfe240990ffe706bc2645850a8d6bce63b9a",
       "repository": "seday1113/shopsphere-order-service",
       "run_attempt": "1",
-      "run_id": "50671039212",
+      "run_id": "51396599495",
       "service": "order-service",
-      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+      "tag": "5e58205c56395b1eb97b2599c956ab56db0def2e"
     },
     {
-      "commit": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7",
-      "digest": "sha256:a3fd61e2c053fd8f58625a687a7d57d708b3532de7f1256461008106b2c32ddd",
-      "image": "seday1113/shopsphere-frontend@sha256:a3fd61e2c053fd8f58625a687a7d57d708b3532de7f1256461008106b2c32ddd",
+      "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+      "digest": "sha256:5af8a6ddcca41c614b5d52e4bba55941df888de1ac0987d493138c532cdca2ec",
+      "image": "seday1113/shopsphere-notification-service@sha256:5af8a6ddcca41c614b5d52e4bba55941df888de1ac0987d493138c532cdca2ec",
+      "repository": "seday1113/shopsphere-notification-service",
+      "run_attempt": "1",
+      "run_id": "51396599495",
+      "service": "notification-service",
+      "tag": "5e58205c56395b1eb97b2599c956ab56db0def2e"
+    },
+    {
+      "commit": "5e58205c56395b1eb97b2599c956ab56db0def2e",
+      "digest": "sha256:f611deaa8aff2803dd9bb9160736d424e9c0f05769cd174402f1b8bd8737cd80",
+      "image": "seday1113/shopsphere-frontend@sha256:f611deaa8aff2803dd9bb9160736d424e9c0f05769cd174402f1b8bd8737cd80",
       "repository": "seday1113/shopsphere-frontend",
       "run_attempt": "1",
-      "run_id": "50671039212",
+      "run_id": "51396599495",
       "service": "frontend",
-      "tag": "373e0da59aaa5ee5ebe8323aa6dac5cfada2aaf7"
+      "tag": "5e58205c56395b1eb97b2599c956ab56db0def2e"
     }
   ]
 }
