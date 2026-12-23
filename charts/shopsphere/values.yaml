@@ -57,6 +57,20 @@ workloads:
     containerPort: 8004
     servicePort: 8004
 
+  notification-service:
+    enabled: true
+    worker: true
+    image:
+      repository: shopsphere-notification-service
+    terminationGracePeriodSeconds: 60
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 150m
+        memory: 128Mi
+
   frontend:
     enabled: true
     image:
@@ -76,3 +90,11 @@ config:
   REDIS_PORT: "6379"
   REDIS_DB: "0"
   CACHE_TTL_SECONDS: "300"
+
+kafka:
+  bootstrapServers: kafka.kafka.svc.cluster.local:9092
+  deliveryTimeoutMs: "3000"
+  autoOffsetReset: earliest
+  pollTimeout: "1.0"
+  sessionTimeoutMs: "45000"
+  maxPollIntervalMs: "300000"

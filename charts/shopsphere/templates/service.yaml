@@ -1,6 +1,6 @@
 {{- $root := . }}
 {{- range $name, $service := .Values.workloads }}
-{{- if $service.enabled }}
+{{- if and $service.enabled (not ($service.worker | default false)) }}
 {{- $ctx := dict "root" $root "serviceName" $name }}
 ---
 apiVersion: v1

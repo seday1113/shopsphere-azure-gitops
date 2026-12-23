@@ -29,8 +29,10 @@ Validate CI release manifest and return service-to-image mapping.
   {{- fail "Release manifest services must be a list" -}}
 {{- end -}}
 
-{{- if ne (len .Values.services) (len .Values.workloads) -}}
-  {{- fail "Release manifest service count mismatch" -}}
+{{- $count := len .Values.services -}}
+
+{{- if not (or (eq $count 5) (eq $count 6)) -}}
+  {{- fail "Release manifest must contain five or six services" -}}
 {{- end -}}
 
 {{- if ne (toString .Values.service_count) (toString (len .Values.services)) -}}
@@ -74,7 +76,7 @@ Validate CI release manifest and return service-to-image mapping.
 {{- end -}}
 
 {{- range $name, $workload := .Values.workloads -}}
-  {{- if not (hasKey $images $name) -}}
+  {{- if and (ne $name "notification-service") (not (hasKey $images $name)) -}}
     {{- fail (printf "Missing release image for %s" $name) -}}
   {{- end -}}
 {{- end -}}

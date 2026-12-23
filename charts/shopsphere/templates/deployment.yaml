@@ -1,9 +1,11 @@
 {{- $root := . }}
 {{- $releaseImages := include "shopsphere.releaseImages" $root | fromJson }}
 {{- range $name, $service := .Values.workloads }}
-{{- if $service.enabled }}
+{{- if and $service.enabled (hasKey $releaseImages $name) }}
+{{- $worker := $service.worker | default false }}
 {{- $ctx := dict "root" $root "serviceName" $name }}
 {{- $defaults := $root.Values.defaults }}
+{{- $resources := mergeOverwrite (deepCopy $defaults.resources) ($service.resources | default dict) }}
 {{- $autoscaling := mergeOverwrite (deepCopy $defaults.autoscaling) ($service.autoscaling | default dict) }}
 ---
 apiVersion: apps/v1
@@ -35,7 +37,7 @@ spec:
     spec:
       enableServiceLinks: false
       automountServiceAccountToken: false
-      terminationGracePeriodSeconds: 30
+      terminationGracePeriodSeconds: {{ $service.terminationGracePeriodSeconds | default 30 }}
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -48,18 +50,40 @@ spec:
         - name: {{ $name }}
           image: {{ index $releaseImages $name | quote }}
           imagePullPolicy: {{ $root.Values.global.imagePullPolicy }}
+          {{- if not $worker }}
           ports:
             - name: http
               containerPort: {{ $service.containerPort }}
               protocol: TCP
+          {{- end }}
           resources:
-            {{- toYaml $defaults.resources | nindent 12 }}
+            {{- toYaml $resources | nindent 12 }}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
-          {{- if ne $name "frontend" }}
+          {{- if $worker }}
+          env:
+            - name: APP_ENV
+              value: {{ $root.Values.config.APP_ENV | quote }}
+            - name: LOG_LEVEL
+              value: {{ $root.Values.config.LOG_LEVEL | quote }}
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: {{ $root.Values.kafka.bootstrapServers | quote }}
+            - name: KAFKA_TOPIC
+              value: {{ printf "shopsphere.%s.order-created" $root.Values.config.APP_ENV | quote }}
+            - name: KAFKA_GROUP_ID
+              value: {{ printf "shopsphere-%s-notification" $root.Values.config.APP_ENV | quote }}
+            - name: KAFKA_AUTO_OFFSET_RESET
+              value: {{ $root.Values.kafka.autoOffsetReset | quote }}
+            - name: KAFKA_POLL_TIMEOUT
+              value: {{ $root.Values.kafka.pollTimeout | quote }}
+            - name: KAFKA_SESSION_TIMEOUT_MS
+              value: {{ $root.Values.kafka.sessionTimeoutMs | quote }}
+            - name: KAFKA_MAX_POLL_INTERVAL_MS
+              value: {{ $root.Values.kafka.maxPollIntervalMs | quote }}
+          {{- else if ne $name "frontend" }}
           envFrom:
             - configMapRef:
                 name: shopsphere-config
@@ -81,6 +105,16 @@ spec:
                   name: jwt-secret
                   key: JWT_SECRET_KEY
             {{- end }}
+            {{- if and (eq $name "order-service") (hasKey $releaseImages "notification-service") }}
+            - name: KAFKA_ENABLED
+              value: "true"
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: {{ $root.Values.kafka.bootstrapServers | quote }}
+            - name: KAFKA_TOPIC
+              value: {{ printf "shopsphere.%s.order-created" $root.Values.config.APP_ENV | quote }}
+            - name: KAFKA_DELIVERY_TIMEOUT_MS
+              value: {{ $root.Values.kafka.deliveryTimeoutMs | quote }}
+            {{- end }}
             {{- if eq $name "product-service" }}
             - name: REDIS_PASSWORD
               valueFrom:
@@ -89,6 +123,7 @@ spec:
                   key: REDIS_PASSWORD
             {{- end }}
           {{- end }}
+          {{- if not $worker }}
           startupProbe:
             httpGet:
               path: /health
@@ -111,5 +146,6 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
             successThreshold: 1
+          {{- end }}
 {{- end }}
 {{- end }}
